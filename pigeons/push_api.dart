@@ -24,6 +24,7 @@ class RemoteMessage {
 class Notification {
   String? title;
   String? body;
+  String? imageUrl;
 }
 
 @HostApi()

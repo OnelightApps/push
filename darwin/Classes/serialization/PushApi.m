@@ -134,16 +134,19 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
 
 @implementation PUNotification
 + (instancetype)makeWithTitle:(nullable NSString *)title
-    body:(nullable NSString *)body {
+    body:(nullable NSString *)body
+    imageUrl:(nullable NSString *)imageUrl {
   PUNotification* pigeonResult = [[PUNotification alloc] init];
   pigeonResult.title = title;
   pigeonResult.body = body;
+  pigeonResult.imageUrl = imageUrl;
   return pigeonResult;
 }
 + (PUNotification *)fromList:(NSArray<id> *)list {
   PUNotification *pigeonResult = [[PUNotification alloc] init];
   pigeonResult.title = GetNullableObjectAtIndex(list, 0);
   pigeonResult.body = GetNullableObjectAtIndex(list, 1);
+  pigeonResult.imageUrl = GetNullableObjectAtIndex(list, 2);
   return pigeonResult;
 }
 + (nullable PUNotification *)nullableFromList:(NSArray<id> *)list {
@@ -153,6 +156,7 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
   return @[
     self.title ?: [NSNull null],
     self.body ?: [NSNull null],
+    self.imageUrl ?: [NSNull null],
   ];
 }
 @end

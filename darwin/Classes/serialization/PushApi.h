@@ -91,9 +91,11 @@ typedef NS_ENUM(NSUInteger, PUUNShowPreviewsSetting) {
 
 @interface PUNotification : NSObject
 + (instancetype)makeWithTitle:(nullable NSString *)title
-    body:(nullable NSString *)body;
+    body:(nullable NSString *)body
+    imageUrl:(nullable NSString *)imageUrl;
 @property(nonatomic, copy, nullable) NSString * title;
 @property(nonatomic, copy, nullable) NSString * body;
+@property(nonatomic, copy, nullable) NSString * imageUrl;
 @end
 
 /// The object for reading notification-related settings and the authorization status of your app.

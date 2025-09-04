@@ -33,12 +33,16 @@ extension PUNotification {
             return nil
         }
 
+        let imageUrl = (aps["fcm_options"] as? Dictionary<String, Any>)?["image_url"] as? String
+
         if let alert = aps["alert"] as? [AnyHashable: Any] {
             notification.title = alert["title"] as? String
             notification.body = alert["body"] as? String
+           notification.imageUrl = imageUrl
             return notification
         } else if let title = aps["alert"] as? String {
             notification.title = title
+            notification.imageUrl = imageUrl
             return notification
         } else {
             return nil

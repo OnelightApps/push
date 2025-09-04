@@ -12,8 +12,9 @@ fun FcmRemoteMessage.Notification.toMap(): Map<String, Any?> =
     mapOf(
         "title" to this.title,
         "body" to this.body,
+        "imageUrl" to this.imageUrl
     )
 
-fun FcmRemoteMessage.Notification.toPushNotification(): Notification = Notification(this.title, this.body)
+fun FcmRemoteMessage.Notification.toPushNotification(): Notification = Notification(this.title, this.body, this.imageUrl?.toString())
 
 fun FcmRemoteMessage.toPushRemoteMessage(): RemoteMessage = RemoteMessage(this.notification?.toPushNotification(), this.data.toMap())
