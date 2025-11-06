@@ -1,6 +1,6 @@
 name: push
 description: Push notifications in Flutter without firebase_messaging for Android, iOS and macOS.
-version: 3.3.3
+version: 3.3.4
 repository: https://github.com/ben-xD/push
 issue_tracker: https://github.com/ben-xD/push/issues
 homepage: https://tlduck.com/
@@ -40,5 +40,4 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   pigeon: ^22.7.2
 
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
+publish_to: https://onepub.dev/api/yononoflyg/
